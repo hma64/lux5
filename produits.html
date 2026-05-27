@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tous les produits — LUX vêtements</title>
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body id="catalogPage">
+<header class="navbar" style="display:none">
+<!-- legacy navbar hidden; replaced by injectNav() -->
+</header>
+<main id="catalog">
+
+  <div class="breadcrumb">
+    <div class="container">
+      <a href="index.html">Accueil</a> &rsaquo; Boutique
+    </div>
+  </div>
+
+  <section class="catalog-hero">
+    <div class="container">
+      <h1 class="section-title reveal" id="pageCatalogTitle">Tous les <span>produits</span></h1>
+      <p class="section-subtitle reveal" id="pageCatalogSub"></p>
+    </div>
+  </section>
+
+  <section class="catalog-body">
+    <div class="container">
+
+      <!-- Toolbar: search + layout toggle ONLY (no duplicate filter bar here) -->
+      <div class="shop-toolbar reveal">
+        <input class="search-input" id="searchInput" type="search" placeholder="Rechercher un produit…" />
+        <div class="layout-toggle-group">
+          <button type="button" class="layout-btn active" id="layoutGrid" aria-label="Vue grille" title="Vue grille">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button type="button" class="layout-btn" id="layoutList" aria-label="Vue liste" title="Vue liste">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="loop-gallery reveal" style="margin-bottom: 20px">
+        <div class="loop-track" id="loopTrack"></div>
+      </div>
+
+      <div class="products-grid" id="productsContainer"></div>
+      <div class="state-box" id="stateBox" style="display: none"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="dim" id="cartDim"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <button class="cart-btn" id="closeCartBtn" type="button" style="align-self: flex-end; margin: 8px">✕</button>
+  <div class="cart-head">
+    <strong id="cartHeadLabel">Panier</strong>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div style="display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 10px">
+      <span id="cartTotalLabel">Total</span>
+      <span id="cartTotal">0 DT</span>
+    </div>
+    <button class="btn btn-primary" id="checkoutBtn" type="button" style="width: 100%">Valider mes achats</button>
+  </div>
+</aside>
+
+<!-- PROFESSIONAL FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="container footer-grid">
+
+      <div class="footer-col footer-brand">
+        <img src="logo-lux.png" alt="LUX Logo" class="footer-logo" />
+        <p class="footer-tagline">Mode homme premium — Collections exclusives, tailles et couleurs au choix.</p>
+        <div class="footer-socials">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://m.me/" target="_blank" rel="noopener" aria-label="Messenger">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </a>
+          <a href="https://wa.me/21698137767" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="produits.html">Boutique</a></li>
+          <li><a href="index.html#categories">Catégories</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Catégories</h4>
+        <ul class="footer-links" id="footerCategories">
+          <li><a href="produits.html">Tous les produits</a></li>
+          <!-- Populated dynamically by JS -->
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Nous contacter</h4>
+        <ul class="footer-contact-list">
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:+21698137767">+216 98 137 767</a>
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:contact@luxvetementshomme.com">contact@luxvetementshomme.com</a>
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Tunisie</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span id="footerNote">LUX vêtements</span> &mdash; © <span id="year"></span> Tous droits réservés.
+      <span class="footer-sep">|</span>
+      <span>Mode homme premium</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/catalog-page.js"></script>
+<script type="module">
+  import { injectNav } from './js/nav.js';
+  injectNav({ page: 'produits' });
+</script>
+</body>
+</html>
